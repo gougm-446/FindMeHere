@@ -1,0 +1,184 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.container {
+  @include pageContainer;
+  padding-bottom: $spacing-xl;
+}
+
+// ===== Profile =====
+.profile {
+  display: flex;
+  align-items: center;
+  background: $card-bg;
+  padding: $spacing-xl $spacing-lg;
+  gap: $spacing-lg;
+}
+
+.avatarWrap { flex-shrink: 0; }
+
+.avatar {
+  width: $avatar-xl;
+  height: $avatar-xl;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  background-color: $color-border;
+}
+
+.avatarPlaceholder {
+  @include avatar($avatar-xl);
+}
+
+.avatarText {
+  @include avatarText($avatar-xl);
+}
+
+.profileInfo { flex: 1; }
+
+.nickname {
+  display: block;
+  font-size: $font-xl;
+  font-weight: $weight-semibold;
+  color: $color-fg;
+}
+
+.bio {
+  display: block;
+  font-size: $font-sm;
+  color: $color-muted;
+  margin-top: 4px;
+}
+
+.editIcon {
+  font-size: $font-2xl;
+  color: $color-muted;
+}
+
+// ===== Sub Tabs =====
+.tabBar {
+  @include tabBar;
+}
+
+.tab {
+  @include tab;
+}
+
+.tabActive {
+  @include tab(true);
+}
+
+.tabText {
+  font-size: $tab-font;
+  color: $color-muted;
+}
+
+.tabTextActive {
+  font-size: $tab-font;
+  color: $tab-active-color;
+  font-weight: $weight-semibold;
+}
+
+// ===== Post List =====
+.postList {
+  padding: $spacing-lg 0;
+  flex: 1;
+}
+
+// ===== Sections =====
+.section { padding: $spacing-lg; }
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+}
+
+.sectionTitle {
+  @include sectionTitle;
+  margin-bottom: 0;
+}
+
+.sectionActions {
+  display: flex;
+  gap: $spacing-lg;
+}
+
+.actionLink {
+  font-size: $font-sm;
+  color: $color-accent;
+  font-weight: $weight-medium;
+}
+
+// ===== Circle Grid =====
+.circleGrid {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.circleItem {
+  display: flex;
+  align-items: center;
+  background: $card-bg;
+  border-radius: $card-radius;
+  padding: $spacing-md $spacing-lg;
+  gap: $spacing-md;
+  &.activeCircle { border: 1px solid $color-accent; }
+}
+
+.circleDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: $color-accent;
+  flex-shrink: 0;
+}
+
+.circleInfo { flex: 1; }
+
+.circleName {
+  display: block;
+  font-size: $font-base;
+  color: $color-fg;
+}
+
+.circleMeta {
+  display: block;
+  font-size: $font-xs;
+  color: $color-muted;
+  margin-top: 2px;
+}
+
+.activeBadge {
+  font-size: $font-xs;
+  color: $color-accent;
+  background: $color-accent-light;
+  padding: 2px 8px;
+  border-radius: $radius-full;
+}
+
+.deleteBtn {
+  padding: 4px 10px;
+  border-radius: $radius-sm;
+  background: $color-danger-light;
+  flex-shrink: 0;
+}
+
+.deleteBtnText {
+  font-size: $font-xs;
+  color: $color-danger;
+}
+
+// ===== Empty =====
+.empty {
+  text-align: center;
+  padding: $spacing-xl 0;
+}
+
+.emptyText {
+  font-size: $font-sm;
+  color: $color-muted;
+}
+

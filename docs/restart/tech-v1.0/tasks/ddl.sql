@@ -1,0 +1,21 @@
+-- M-001-T-001 表结构变更 · CloudBase 文档集合，禁止当成关系库脚本执行。
+-- 仅作评审索引，待补充确认目标空环境、集合清单、规则、索引能力及配额。
+-- 基准见 ../DATA.md 第 2 节。索引列从左至右，↓ 降序，其余升序。
+-- 不迁入旧数据。legacy_map、legacy_overlays 保留设计，仅在历史兼容触发时启用。
+-- fmh_users|uid、nickname、avatarMediaId?、bio?、status|按环境、应用、可信身份的不可逆带密钥摘要生成稳定 uid，密钥轮换保留旧映射|
+-- fmh_circles|name、description?、coverMediaId?、creatorId、privacyType=invite/password/audit、status=active/archived、maxMembers?、memberCount、aclVersion 整数|id；(creatorId,status,createdAt↓)|
+-- fmh_circle_secrets|circleId、salt、verifier、算法版本，仅兼容存量口令|circleId，无列表访问|
+-- fmh_members|circleId、uid、role=curator/member、status=pending/active/rejected/left/removed、epoch 整数、joinedAt?|圈×用户；(uid,status,updatedAt↓)、(circleId,status,createdAt)|
+-- fmh_invites|circleId、creatorId、tokenDigest、usedCount、maxUses?、expiresAt?、revokedAt?|令牌摘要唯一；(circleId,createdAt↓)。需要复显的有效码仅在受控密钥下加密留存，撤销即销毁密文|
+-- fmh_posts|authorId、authorEpoch?、scope、circleId?、spaceKey、text、mediaIds[]、place?、placeKey?、cell?、status=pending/published/hidden/withdrawn、commentCount 整数|id；(spaceKey,status,createdAt↓,_id↓)、(spaceKey,status,placeKey,createdAt↓)、(spaceKey,status,cell,_id)、(authorId,status,createdAt↓)|
+-- fmh_comments|postRef、authorId、authorEpoch?、text、status=pending/published/hidden/withdrawn|id；(postRef,status,createdAt,_id)|
+-- fmh_media|ownerId、kind=image/video、stageKey、objectKey?、previewKey?、bytes、width、height、coverId?、durationMs?、digest?、state、binding?、expiresAt?|id；(ownerId,state,createdAt↓)、(state,expiresAt)、(binding,state)。binding 为唯一业务对象引用，缩略图继承原件权限|
+-- fmh_saves|uid、placeKey、place、state=want/been、note?、mediaIds[]、category?、budgetFen? 整数、cell?、deletedAt?|用户×地点；(uid,state,updatedAt↓,_id↓)、(uid,updatedAt↓,_id↓)、(uid,cell,_id)|
+-- fmh_plans|hostId、hostEpoch?、audience、circleId?、place、sourceRef?、meetingPoint?、replyRevision、message?、startAt、endAt、status、scheduleVersion、inviteVersion、inviteDigest?、previousSchedule?、cancelReason?|id；(circleId,status,startAt)、(hostId,status,startAt)、(circleId,hostId,status)、(sourceRef,status)|
+-- fmh_replies|planId、uid、memberEpoch?、scheduleVersion、answer?、displayName?、withdrawnAt?、removedAt?|约局×用户；(uid,updatedAt↓)、(planId,scheduleVersion,answer)、(planId,_id)|
+-- fmh_reminders|planId、uid、scheduleVersion、optIn、authorizationRef?、state、dueAt|局×用户×日程版；(state,dueAt)|
+-- fmh_reports|reporterId、targetRef、reason、status=open/handled、handlerId?、resolution?|id；(targetRef,status)、(status,createdAt)|
+-- fmh_requests|uid、action、requestId、payloadDigest、resultRef、expiresAt|用户×动作×请求号；(expiresAt)，不留敏感响应原文|
+-- fmh_jobs|type、ref、eventVersion、state、runAt、attempts、leaseUntil?、lastErrorCode?|类型×对象×事件版本×接收人或分片；(state,runAt)、(state,leaseUntil)|
+-- fmh_legacy_map|kind、legacyId、targetId?、batch、checksum、state=verified/quarantined|来源种类×旧主键；(batch,state)、(kind,targetId)|
+-- fmh_legacy_overlays|ref、kind、uid?、effectiveValue、actorId、reason?，表示旧对象撤回、隐藏、个人互动最终值|来源引用×变更类型×作用用户；(ref,kind)、(uid,kind,updatedAt↓)|

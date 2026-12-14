@@ -1,0 +1,93 @@
+// ========== Colors ==========
+$color-bg: #fafaf9;
+$color-fg: #1c1917;
+$color-muted: #78716c;
+$color-border: #e7e5e4;
+$color-accent: #16a34a;
+$color-accent-dark: #15803d;
+$color-accent-light: #dcfce7;
+$color-white: #ffffff;
+$color-danger: #ef4444;
+$color-danger-light: #fef2f2;
+$color-warning: #f59e0b;
+$color-warning-light: #fffbeb;
+$color-info: #3b82f6;
+$color-info-light: #eff6ff;
+$color-star: #f59e0b;
+$color-star-inactive: #d4d4d4;
+$color-overlay: rgba(0, 0, 0, 0.5);
+
+// Category
+$color-amber-bg: #fef3c7;
+$color-amber-text: #92400e;
+$color-emerald-bg: #d1fae5;
+$color-emerald-text: #065f46;
+$color-orange-bg: #ffedd5;
+$color-orange-text: #9a3412;
+$color-sky-bg: #e0f2fe;
+$color-sky-text: #075985;
+$color-indigo-bg: #e0e7ff;
+$color-indigo-text: #3730a3;
+$color-purple-bg: #f3e8ff;
+$color-purple-text: #6b21a8;
+$color-lime-bg: #ecfccb;
+$color-lime-text: #3f6212;
+$color-gray-bg: #f3f4f6;
+$color-gray-text: #1f2937;
+
+// ========== Spacing ==========
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 12px;
+$spacing-lg: 16px;
+$spacing-xl: 24px;
+$spacing-2xl: 32px;
+
+// ========== Font Sizes ==========
+$font-xs: 10px;
+$font-sm: 12px;
+$font-base: 14px;
+$font-lg: 16px;
+$font-xl: 18px;
+$font-2xl: 20px;
+$font-3xl: 24px;
+
+// ========== Font Weight ==========
+$weight-normal: 400;
+$weight-medium: 500;
+$weight-semibold: 600;
+$weight-bold: 700;
+
+// ========== Border Radius ==========
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-lg: 8px;
+$radius-xl: 12px;
+$radius-2xl: 16px;
+$radius-full: 9999px;
+
+// ========== Form ==========
+$input-height: 44px;
+$input-radius: $radius-lg;
+$input-bg: $color-white;
+$textarea-min-height: 100px;
+$btn-height: 48px;
+$btn-radius: $radius-xl;
+
+// ========== Card ==========
+$card-radius: $radius-xl;
+$card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+$card-bg: $color-white;
+
+// ========== Avatar ==========
+$avatar-xs: 20px;
+$avatar-sm: 24px;
+$avatar-md: 32px;
+$avatar-lg: 40px;
+$avatar-xl: 56px;
+
+// ========== Tab ==========
+$tab-font: $font-base;
+$tab-height: 40px;
+$tab-active-color: $color-accent;
+

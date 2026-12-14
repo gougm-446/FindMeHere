@@ -1,0 +1,69 @@
+@use '../../styles/variables' as *;
+
+.card {
+  background: $card-bg;
+  border-radius: $card-radius;
+  overflow: hidden;
+  box-shadow: $card-shadow;
+}
+
+.imageWrap {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  background: $color-border;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+}
+
+.tag {
+  position: absolute;
+  top: $spacing-sm;
+  left: $spacing-sm;
+  font-size: $font-xs;
+  padding: 2px 8px;
+  border-radius: $radius-full;
+}
+
+.info { padding: $spacing-md; }
+
+.title {
+  font-size: $font-base;
+  font-weight: $weight-semibold;
+  color: $color-fg;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desc {
+  font-size: $font-xs;
+  color: $color-muted;
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.4;
+}
+
+.meta {
+  display: flex;
+  gap: $spacing-sm;
+  margin-top: $spacing-sm;
+  font-size: $font-xs;
+  color: $color-muted;
+}
+
+.tagCoffee { background: $color-amber-bg; color: $color-amber-text; }
+.tagHiking { background: $color-emerald-bg; color: $color-emerald-text; }
+.tagTown { background: $color-orange-bg; color: $color-orange-text; }
+.tagCamping { background: $color-sky-bg; color: $color-sky-text; }
+.tagBookstore { background: $color-indigo-bg; color: $color-indigo-text; }
+.tagArt { background: $color-purple-bg; color: $color-purple-text; }
+.tagFarm { background: $color-lime-bg; color: $color-lime-text; }
+.tagOther { background: $color-gray-bg; color: $color-gray-text; }

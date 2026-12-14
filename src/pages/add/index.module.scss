@@ -1,0 +1,373 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.container {
+  @include pageContainer;
+}
+
+.scrollArea {
+  flex: 1;
+  padding: $spacing-lg;
+}
+
+// ===== Section =====
+.section {
+  margin-bottom: $spacing-xl;
+}
+
+.sectionLabel {
+  @include label;
+}
+
+.required {
+  color: $color-danger;
+  font-weight: $weight-normal;
+}
+
+// ===== Scope =====
+.scopeBar {
+  display: flex;
+  background: $card-bg;
+  border-radius: $btn-radius;
+  padding: 4px;
+  border: 1px solid $color-border;
+}
+
+.scopeItem {
+  flex: 1;
+  text-align: center;
+  padding: $spacing-sm 0;
+  border-radius: $radius-lg;
+  transition: background 0.15s;
+  &:active { opacity: 0.6; }
+}
+
+.scopeActive { background: $color-accent; }
+
+.scopeText {
+  font-size: $font-base;
+  color: $color-muted;
+}
+
+.scopeTextActive {
+  font-size: $font-base;
+  color: $color-white;
+  font-weight: $weight-semibold;
+}
+
+// ===== Form Controls =====
+.input { @include input; }
+
+.textarea { @include textarea; }
+
+.textareaSmall { @include textarea(56px); }
+
+.charCount {
+  text-align: right;
+  @include meta;
+  margin-top: 2px;
+}
+
+// ===== Chips =====
+.chipGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.chip {
+  @include chip;
+}
+
+.chipActive {
+  @include chip(true);
+}
+
+.chipText {
+  @include chipText;
+}
+
+.chipTextActive {
+  @include chipText(true);
+}
+
+// ===== Circle Selector =====
+.circleList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.circleItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  background: $card-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-full;
+  &:active { opacity: 0.6; }
+}
+
+.circleItemActive {
+  background: $color-accent;
+  border-color: $color-accent;
+}
+
+.circleAvatar {
+  @include avatar($avatar-sm);
+}
+
+.circleName {
+  font-size: $font-sm;
+  color: $color-fg;
+}
+
+.circleNameActive { color: $color-white; }
+
+.hintRow { padding: $spacing-md 0; }
+
+.hintText {
+  font-size: $font-sm;
+  color: $color-muted;
+}
+
+.hintLink {
+  font-size: $font-sm;
+  color: $color-accent;
+  font-weight: $weight-medium;
+}
+
+// ===== Rating =====
+.ratingBar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.star {
+  padding: 4px;
+  &:active { opacity: 0.6; }
+}
+
+.starText {
+  font-size: 32px;
+  line-height: 1;
+  color: $color-star-inactive;
+}
+
+.starActive .starText { color: $color-star; }
+
+.ratingLabel {
+  margin-left: $spacing-sm;
+  font-size: $font-sm;
+  color: $color-accent;
+  font-weight: $weight-semibold;
+}
+
+// ===== Image Grid =====
+.imageGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.imageItem {
+  position: relative;
+  width: calc((100% - 2 * #{$spacing-sm}) / 3);
+  aspect-ratio: 1;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  background: $color-border;
+}
+
+.imageThumb {
+  width: 100%;
+  height: 100%;
+}
+
+.imageRemove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  background: $color-overlay;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imageRemoveText {
+  color: $color-white;
+  font-size: 14px;
+  font-weight: $weight-bold;
+  line-height: 1;
+}
+
+.imageAdd {
+  width: calc((100% - 2 * #{$spacing-sm}) / 3);
+  aspect-ratio: 1;
+  border: 2px dashed $color-border;
+  border-radius: $radius-lg;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: $card-bg;
+  gap: 4px;
+  &:active { opacity: 0.6; background: $color-bg; }
+}
+
+.imageAddIcon {
+  font-size: 28px;
+  line-height: 1;
+  color: $color-muted;
+}
+
+.imageAddText {
+  font-size: $font-xs;
+  color: $color-muted;
+}
+
+// ===== More Info =====
+.moreToggle {
+  padding: $spacing-sm 0;
+  &:active { opacity: 0.6; }
+}
+
+.moreToggleText {
+  font-size: $font-sm;
+  color: $color-muted;
+}
+
+.morePanel { margin-top: $spacing-sm; }
+
+.row {
+  display: flex;
+  gap: $spacing-md;
+}
+
+.halfField {
+  flex: 1;
+  margin-bottom: $spacing-lg;
+}
+
+.singleField {
+  margin-bottom: $spacing-lg;
+}
+
+.fieldLabel {
+  @include fieldLabel;
+}
+
+// ===== Address Picker =====
+.mapBtn {
+  height: $input-height;
+  padding: 0 $spacing-lg;
+  border-radius: $input-radius;
+  border: 1px dashed $color-border;
+  background: $color-white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mapBtnText {
+  color: $color-muted;
+  font-size: $font-base;
+}
+
+.addressSelected {
+  padding: $spacing-md;
+  border-radius: $input-radius;
+  background: $color-accent-light;
+  border: 1px solid $color-accent;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.addressText {
+  flex: 1;
+  color: $color-accent-dark;
+  font-size: $font-sm;
+  line-height: 1.5;
+}
+
+.addressChange {
+  flex-shrink: 0;
+  color: $color-accent;
+  font-size: $font-xs;
+  margin-left: $spacing-sm;
+}
+
+// ===== Submit =====
+.bottomSpacer { height: 80px; }
+
+.submitBar {
+  @include fixedBottomBar;
+}
+
+.submitBtn {
+  @include btnPrimary;
+}
+
+.submitBtnDisabled {
+  @include btnDisabled;
+}
+
+.submitBtnLoading {
+  background: $color-accent-light;
+}
+
+.submitText {
+  @include btnPrimaryText;
+}
+
+.submitBtnLoading .submitText {
+  color: $color-accent;
+  font-size: $font-sm;
+}
+
+// ===== Success =====
+.successBlock {
+  text-align: center;
+  padding-top: 120px;
+}
+
+.successIcon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: $color-accent-light;
+  margin: 0 auto $spacing-xl;
+  position: relative;
+  &::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: $color-accent;
+    font-weight: $weight-bold;
+  }
+}
+
+.successTitle {
+  display: block;
+  font-size: $font-2xl;
+  font-weight: $weight-bold;
+  color: $color-fg;
+  margin-bottom: $spacing-sm;
+}
+
+.successDesc {
+  display: block;
+  font-size: $font-sm;
+  color: $color-muted;
+}

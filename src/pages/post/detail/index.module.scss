@@ -1,0 +1,248 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.container {
+  @include pageContainer;
+  padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+}
+
+.loading {
+  text-align: center;
+  padding: 48px 0;
+  color: $color-muted;
+  font-size: $font-sm;
+}
+
+// ===== Image Gallery =====
+.imageGallery {
+  width: 100%;
+  height: 300px;
+  white-space: nowrap;
+  background: $color-fg;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+}
+
+.image {
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+  vertical-align: top;
+  scroll-snap-align: center;
+}
+
+// ===== Body =====
+.body {
+  padding: $spacing-lg;
+  background: $card-bg;
+  margin-bottom: $spacing-md;
+  @include card;
+}
+
+.title {
+  display: block;
+  @include pageTitle;
+  margin-bottom: $spacing-md;
+  line-height: 1.4;
+}
+
+// ===== Author Meta =====
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.avatar {
+  width: $avatar-md;
+  height: $avatar-md;
+  border-radius: 50%;
+}
+
+.avatarPlaceholder {
+  @include avatar($avatar-md);
+}
+
+.avatarText {
+  @include avatarText($avatar-md);
+}
+
+.authorName {
+  font-size: $font-sm;
+  color: $color-fg;
+  font-weight: $weight-medium;
+}
+
+.date { @include meta; }
+
+// ===== Tags =====
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+}
+
+.tag {
+  padding: 2px 8px;
+  background: $color-accent-light;
+  border-radius: $radius-full;
+}
+
+.tagText {
+  font-size: $font-xs;
+  color: $color-accent;
+}
+
+// ===== Content =====
+.content { margin-bottom: 0; }
+
+.contentText {
+  font-size: $font-base;
+  color: $color-fg;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+// ===== Interactions =====
+.interactions {
+  display: flex;
+  justify-content: space-around;
+  padding-top: $spacing-lg;
+  margin-top: $spacing-lg;
+  border-top: 1px solid $color-border;
+}
+
+.interactBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: $spacing-sm $spacing-lg;
+  border-radius: $radius-lg;
+  background: $color-bg;
+  &:active { opacity: 0.6; }
+}
+
+.interactActive { background: $color-accent-light; }
+
+.interactIcon { font-size: 24px; }
+
+.interactCount {
+  font-size: $font-xs;
+  color: $color-muted;
+}
+
+// ===== Comments =====
+.commentSection {
+  background: $card-bg;
+  padding: $spacing-lg;
+}
+
+.commentTitle {
+  display: block;
+  font-size: $font-base;
+  font-weight: $weight-semibold;
+  color: $color-fg;
+  margin-bottom: $spacing-lg;
+}
+
+.noComment {
+  text-align: center;
+  padding: $spacing-xl 0;
+}
+
+.noCommentText {
+  font-size: $font-sm;
+  color: $color-muted;
+}
+
+.commentItem {
+  display: flex;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+}
+
+.commentAvatar { flex-shrink: 0; }
+
+.commentAvatarImg {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.commentAvatarPlaceholder {
+  @include avatar(36px);
+}
+
+.commentAvatarText {
+  @include avatarText(36px);
+}
+
+.commentBody { flex: 1; }
+
+.commentHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: 4px;
+}
+
+.commentAuthor {
+  font-size: $font-sm;
+  color: $color-fg;
+  font-weight: $weight-medium;
+}
+
+.commentTime { @include meta; }
+
+.commentContent {
+  font-size: $font-base;
+  color: $color-fg;
+  line-height: 1.6;
+}
+
+// ===== Comment Input =====
+.commentInputBar {
+  @include fixedBottomBar;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  background: $card-bg;
+  border-top: 1px solid $color-border;
+}
+
+.commentInput {
+  flex: 1;
+  height: 36px;
+  padding: 0 $spacing-md;
+  background: $color-bg;
+  border-radius: 18px;
+  font-size: $font-sm;
+  color: $color-fg;
+  box-sizing: border-box;
+}
+
+.sendBtn {
+  flex-shrink: 0;
+  padding: 6px 16px;
+  background: $color-accent;
+  border-radius: 18px;
+  &:active { opacity: 0.6; }
+}
+
+.sendBtnDisabled { opacity: 0.4; }
+
+.sendBtnText {
+  font-size: $font-sm;
+  color: $color-white;
+  font-weight: $weight-medium;
+}

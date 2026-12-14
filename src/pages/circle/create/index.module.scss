@@ -1,0 +1,176 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.page {
+  @include pageContainer;
+  padding: $spacing-lg;
+}
+
+.form {
+  @include card;
+  padding: $spacing-lg;
+}
+
+.field {
+  margin-bottom: $spacing-lg;
+}
+
+.label {
+  @include label;
+  font-weight: $weight-medium;
+}
+
+.input { @include input; }
+
+.textarea { @include textarea(100px); }
+
+// ===== Privacy Radio =====
+.radioItem {
+  padding: $spacing-md;
+  border: 1px solid $color-border;
+  border-radius: $card-radius;
+  margin-bottom: $spacing-sm;
+  transition: all 0.15s;
+
+  &.radioActive {
+    border-color: $color-accent;
+    background: $color-accent-light;
+  }
+}
+
+.radioRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid $color-border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.checked { border-color: $color-accent; }
+}
+
+.radioInner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: $color-accent;
+}
+
+.radioLabel {
+  font-size: $font-base;
+  color: $color-fg;
+}
+
+.radioDesc {
+  display: block;
+  font-size: $font-xs;
+  color: $color-muted;
+  margin-top: $spacing-xs;
+  margin-left: 28px;
+}
+
+// ===== Tags =====
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-sm;
+}
+
+.tagChip {
+  padding: 4px 12px;
+  border-radius: $radius-full;
+  background: $color-accent;
+}
+
+.tagChipText {
+  font-size: $font-sm;
+  color: $color-white;
+}
+
+.tagAdd {
+  background: $color-bg;
+  border: 1px solid $color-border;
+}
+
+.tagAddText {
+  font-size: $font-sm;
+  color: $color-muted;
+}
+
+.tagInputRow {
+  display: flex;
+  gap: $spacing-sm;
+  align-items: center;
+}
+
+.tagInput {
+  flex: 1;
+  height: 36px;
+  padding: 0 $spacing-md;
+  font-size: $font-sm;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-bg;
+  box-sizing: border-box;
+}
+
+.tagAddBtn {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  background: $color-accent;
+  border-radius: $radius-md;
+}
+
+.tagAddBtnText {
+  font-size: $font-sm;
+  color: $color-white;
+}
+
+// ===== Submit =====
+.submitBtn {
+  @include btnPrimary;
+  margin-top: $spacing-xl;
+}
+
+.disabled {
+  @include btnDisabled;
+}
+
+.submitText {
+  @include btnPrimaryText;
+}
+
+// ===== Error State =====
+.errorState {
+  @include emptyState;
+  min-height: 60vh;
+  justify-content: center;
+}
+
+.errorTitle {
+  @include emptyTitle;
+}
+
+.errorDesc {
+  @include emptyDesc;
+}
+
+.retryBtn {
+  @include btnSecondary;
+  background: $color-accent;
+  border: none;
+}
+
+.retryText {
+  color: $color-white;
+  font-size: $font-base;
+  font-weight: $weight-semibold;
+}

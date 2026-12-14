@@ -1,0 +1,172 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.wrapper {
+  position: relative;
+  z-index: 100;
+}
+
+// ===== Bar =====
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-sm $spacing-lg;
+  background: $card-bg;
+  border-bottom: 1px solid $color-border;
+}
+
+.activeLabel {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $color-accent;
+  flex-shrink: 0;
+}
+
+.activeInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.activeName {
+  font-size: $font-base;
+  font-weight: $weight-semibold;
+  color: $color-fg;
+}
+
+.activeMeta { @include meta; }
+
+.detailLink {
+  font-size: $font-xs;
+  color: $color-accent;
+  padding: 2px 6px;
+  margin-left: 4px;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.hint { @include meta; }
+
+.arrow {
+  font-size: $font-lg;
+  color: $color-muted;
+  transition: transform 0.2s;
+  display: inline-block;
+  &.up { transform: rotate(90deg); }
+}
+
+// ===== Dropdown =====
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: $card-bg;
+  border-bottom: 1px solid $color-border;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.list {
+  max-height: 200px;
+  padding: $spacing-sm 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md $spacing-lg;
+  &.active {
+    background: $color-accent-light;
+    .itemName { color: $color-accent; font-weight: $weight-semibold; }
+  }
+}
+
+.itemContent {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.itemName { font-size: $font-base; color: $color-fg; }
+
+.itemDesc { @include meta; }
+
+.itemDetail {
+  font-size: $font-xs;
+  color: $color-accent;
+  padding: 4px 8px;
+  margin-left: $spacing-sm;
+  flex-shrink: 0;
+}
+
+// ===== Actions =====
+.actions {
+  display: flex;
+  border-top: 1px solid $color-border;
+  padding: $spacing-sm $spacing-lg;
+  gap: $spacing-lg;
+}
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  background: $color-bg;
+}
+
+.actionIcon { font-size: $font-base; }
+
+.actionText { font-size: $font-sm; color: $color-fg; }
+
+// ===== Empty State =====
+.emptyWrap {
+  @include emptyState;
+}
+
+.emptyIcon {
+  @include emptyIcon;
+}
+
+.emptyDesc {
+  @include emptyDesc;
+}
+
+.emptyActions {
+  display: flex;
+  gap: $spacing-md;
+}
+
+.primaryBtn {
+  @include btnSecondary;
+  background: $color-accent;
+  border: none;
+}
+
+.primaryBtnText {
+  color: $color-white;
+  font-size: $font-base;
+  font-weight: $weight-semibold;
+}
+
+.secondaryBtn {
+  @include btnSecondary;
+}
+
+.secondaryBtnText {
+  @include btnSecondaryText;
+}

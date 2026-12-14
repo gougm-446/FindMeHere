@@ -1,0 +1,70 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.page {
+  @include pageContainer;
+  padding: $spacing-lg;
+}
+
+.form {
+  @include card;
+  padding: $spacing-lg;
+}
+
+.field { margin-bottom: $spacing-lg; }
+
+.label { @include label; }
+
+.input { @include input; }
+
+.textarea { @include textarea(80px); }
+
+// ========== Avatar ==========
+.avatarCenter {
+  display: flex;
+  justify-content: center;
+}
+
+.avatarBtn {
+  @include avatar($avatar-xl);
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  line-height: 1;
+  overflow: hidden;
+
+  &::after {
+    display: none;
+  }
+
+  &[disabled] {
+    opacity: 0.6;
+  }
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+}
+
+.avatarPlaceholder {
+  @include avatar($avatar-xl);
+  background: $color-accent-light;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatarPlaceholderText {
+  @include avatarText($avatar-xl);
+}
+
+.saveBtn {
+  @include btnPrimary;
+  margin-top: $spacing-xl;
+}
+
+.disabled { @include btnDisabled; }
+
+.saveText { @include btnPrimaryText; }

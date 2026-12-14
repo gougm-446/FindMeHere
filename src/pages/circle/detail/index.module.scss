@@ -1,0 +1,383 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.page {
+  @include pageContainer;
+}
+
+// ===== Header =====
+.header { @include card; }
+
+.cover {
+  width: 100%;
+  height: 160px;
+}
+
+.headerBody { padding: $spacing-lg; }
+
+.name {
+  font-size: $font-2xl;
+  font-weight: $weight-bold;
+  color: $color-fg;
+}
+
+.desc {
+  display: block;
+  font-size: $font-sm;
+  color: $color-muted;
+  margin-top: $spacing-xs;
+}
+
+.stats {
+  display: flex;
+  gap: $spacing-xl;
+  margin-top: $spacing-md;
+}
+
+.stat {
+  font-size: $font-sm;
+  color: $color-muted;
+}
+
+// ===== Tabs =====
+.tabs {
+  @include tabBar;
+}
+
+.tab {
+  @include tab;
+}
+
+.tabActive {
+  @include tab(true);
+}
+
+.tabText {
+  font-size: $font-sm;
+  color: $color-muted;
+}
+
+.tabTextActive {
+  font-size: $font-sm;
+  color: $tab-active-color;
+  font-weight: $weight-semibold;
+}
+
+// ===== Content =====
+.content {
+  padding: $spacing-lg;
+  flex: 1;
+}
+
+.loading, .empty {
+  display: flex;
+  justify-content: center;
+  padding: $spacing-xl;
+  font-size: $font-base;
+  color: $color-muted;
+}
+
+// ===== Post List =====
+.postList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.postCard {
+  @include card;
+  padding: $spacing-lg;
+}
+
+.pinned {
+  font-size: $font-xs;
+  color: $color-accent;
+  margin-bottom: $spacing-xs;
+  display: block;
+}
+
+.postTitle {
+  font-size: $font-lg;
+  font-weight: $weight-semibold;
+  color: $color-fg;
+  display: block;
+}
+
+.postContent {
+  display: block;
+  font-size: $font-sm;
+  color: $color-muted;
+  margin-top: $spacing-sm;
+  line-height: 1.5;
+}
+
+.postMeta {
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+  margin-top: $spacing-md;
+}
+
+.postAuthor, .postDate, .postStat { @include meta; }
+
+.postStats {
+  display: flex;
+  gap: $spacing-md;
+  margin-left: auto;
+}
+
+.postActions {
+  display: flex;
+  gap: $spacing-lg;
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: 1px solid $color-border;
+}
+
+.action { font-size: $font-sm; color: $color-accent; }
+.danger { color: $color-danger; }
+
+// ===== Members =====
+.memberList, .pendingList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.member, .pendingItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  @include card;
+  padding: $spacing-md $spacing-lg;
+}
+
+.memberInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.memberName {
+  font-size: $font-base;
+  color: $color-fg;
+  font-weight: $weight-medium;
+}
+
+.memberRole, .memberContrib {
+  font-size: $font-xs;
+  color: $color-muted;
+}
+
+.removeBtn { font-size: $font-sm; color: $color-danger; }
+
+.pendingName { font-size: $font-base; color: $color-fg; }
+
+.pendingActions { display: flex; gap: $spacing-md; }
+
+.approveBtn { font-size: $font-sm; color: $color-accent; }
+.rejectBtn { font-size: $font-sm; color: $color-muted; }
+
+// ===== Settings =====
+.settings {
+  @include card;
+  padding: $spacing-lg;
+}
+
+.settingItem {
+  display: flex;
+  justify-content: space-between;
+  padding: $spacing-md 0;
+  border-bottom: 1px solid $color-border;
+  &:last-child { border-bottom: none; }
+}
+
+.settingLabel { font-size: $font-base; color: $color-fg; }
+.settingValue { font-size: $font-base; color: $color-muted; }
+
+// ===== Templates =====
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-xs;
+}
+
+.sectionTitle {
+  font-size: $font-lg;
+  font-weight: $weight-semibold;
+  color: $color-fg;
+}
+
+.sectionDesc {
+  display: block;
+  font-size: $font-sm;
+  color: $color-muted;
+  margin-bottom: $spacing-lg;
+}
+
+.addBtn, .editBtn { font-size: $font-sm; color: $color-accent; }
+.cancelBtn { font-size: $font-sm; color: $color-muted; }
+.deleteBtn { font-size: $font-sm; color: $color-danger; }
+
+.templates { display: flex; flex-direction: column; }
+
+.templateList { display: flex; flex-direction: column; gap: $spacing-md; }
+
+.templateCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  @include card;
+  padding: $spacing-lg;
+}
+
+.templateInfo { flex: 1; min-width: 0; }
+
+.templateName {
+  font-size: $font-base;
+  font-weight: $weight-semibold;
+  color: $color-fg;
+  display: block;
+}
+
+.templateFields {
+  font-size: $font-xs;
+  color: $color-muted;
+  display: block;
+  margin-top: $spacing-xs;
+}
+
+.templateActions {
+  display: flex;
+  gap: $spacing-lg;
+  flex-shrink: 0;
+  margin-left: $spacing-md;
+}
+
+// ===== Template Form =====
+.templateForm {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.formLabel {
+  font-size: $font-sm;
+  color: $color-fg;
+  font-weight: $weight-medium;
+}
+
+.formInput { @include input; }
+
+.fieldsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: $spacing-md;
+  border-top: 1px solid $color-border;
+}
+
+.fieldEditor {
+  @include card;
+  padding: $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.fieldHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fieldIndex {
+  font-size: $font-sm;
+  font-weight: $weight-semibold;
+  color: $color-fg;
+}
+
+.fieldRow { display: flex; gap: $spacing-md; }
+
+.fieldHalf {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  min-width: 0;
+}
+
+.fieldSwitch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.switch {
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  background: $color-border;
+  position: relative;
+  transition: background 0.2s;
+  &.switchOn { background: $color-accent; }
+}
+
+.switchThumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: $color-white;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: left 0.2s;
+  &.switchThumbOn { left: 20px; }
+}
+
+.picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  @include input;
+}
+
+.pickerArrow {
+  font-size: $font-xs;
+  color: $color-muted;
+}
+
+.optionsEditor {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.optionItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: $color-bg;
+  border-radius: $radius-sm;
+  padding: $spacing-xs $spacing-sm;
+}
+
+.optionText { font-size: $font-sm; color: $color-fg; }
+
+.optionAdd { margin-top: $spacing-xs; }
+
+.saveBtn {
+  @include btnPrimary;
+  margin-top: $spacing-md;
+}
+
+.saveBtnText {
+  @include btnPrimaryText;
+}

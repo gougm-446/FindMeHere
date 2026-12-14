@@ -1,0 +1,189 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.container {
+  @include pageContainer;
+}
+
+// ===== Tab Bar =====
+.tabBar {
+  @include tabBar;
+}
+
+.tab {
+  @include tab;
+}
+
+.tabActive {
+  @include tab(true);
+}
+
+.tabText {
+  font-size: $tab-font;
+  color: $color-muted;
+}
+
+.tabTextActive {
+  font-size: $tab-font;
+  color: $tab-active-color;
+  font-weight: $weight-semibold;
+}
+
+// ===== Feed =====
+.feed {
+  padding: $spacing-lg 0;
+  flex: 1;
+}
+
+// ===== Empty State =====
+.emptyState {
+  @include emptyState;
+  min-height: 60vh;
+  justify-content: center;
+}
+
+.emptyIcon {
+  @include emptyIcon;
+}
+
+.emptyDesc {
+  @include emptyDesc;
+}
+
+.emptyActions {
+  display: flex;
+  gap: $spacing-md;
+}
+
+.primaryBtn {
+  @include btnSecondary;
+  background: $color-accent;
+  border: none;
+}
+
+.primaryBtnText {
+  color: $color-white;
+  font-size: $font-base;
+  font-weight: $weight-semibold;
+}
+
+.secondaryBtn {
+  @include btnSecondary;
+}
+
+.secondaryBtnText {
+  @include btnSecondaryText;
+}
+
+.empty {
+  text-align: center;
+  padding: 48px 0;
+  color: $color-muted;
+  font-size: $font-sm;
+}
+
+// ===== Circle Drawer =====
+.circleDrawer {
+  @include card;
+  margin: 0 $spacing-lg $spacing-sm;
+  border: 1px solid $color-border;
+}
+
+.circleDrawerActive {
+  border-color: $color-accent;
+}
+
+.circleDrawerHead {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+  &:active { background: $color-bg; }
+}
+
+.circleAvatar {
+  @include avatar($avatar-lg);
+  background: $color-accent;
+  color: $color-white;
+  font-size: 18px;
+  font-weight: $weight-bold;
+}
+
+.circleDrawerInfo { flex: 1; }
+
+.circleDrawerName {
+  display: block;
+  font-size: $font-base;
+  font-weight: $weight-semibold;
+  color: $color-fg;
+}
+
+.circleDrawerMeta {
+  display: block;
+  font-size: $font-xs;
+  color: $color-muted;
+  margin-top: 2px;
+}
+
+.circleDrawerArrow {
+  font-size: 20px;
+  color: $color-muted;
+  transition: transform 0.2s;
+}
+
+.circleDrawerArrowUp {
+  transform: rotate(90deg);
+}
+
+.circleDrawerBody {
+  border-top: 1px solid $color-border;
+  padding: $spacing-sm $spacing-lg $spacing-md;
+}
+
+.circleDrawerEmpty {
+  display: block;
+  font-size: $font-sm;
+  color: $color-muted;
+  text-align: center;
+  padding: $spacing-md 0;
+}
+
+.circleDrawerPost {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-sm 0;
+  border-bottom: 1px solid $color-border;
+  &:last-child { border-bottom: none; }
+  &:active { opacity: 0.6; }
+}
+
+.circleDrawerThumb {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-md;
+  flex-shrink: 0;
+  background: $color-bg;
+}
+
+.circleDrawerPostInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.circleDrawerPostTitle {
+  display: block;
+  font-size: $font-sm;
+  color: $color-fg;
+  font-weight: $weight-medium;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.circleDrawerPostMeta {
+  display: block;
+  font-size: $font-xs;
+  color: $color-muted;
+  margin-top: 2px;
+}

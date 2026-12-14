@@ -1,0 +1,68 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.page {
+  @include pageContainer;
+  align-items: center;
+  padding: 60px $spacing-xl 0;
+}
+
+.card {
+  width: 100%;
+  @include card;
+  padding: 40px $spacing-xl;
+  text-align: center;
+}
+
+.icon { font-size: 48px; margin-bottom: $spacing-lg; }
+
+.title {
+  display: block;
+  font-size: $font-xl;
+  font-weight: $weight-semibold;
+  color: $color-fg;
+  margin-bottom: $spacing-sm;
+}
+
+.subtitle {
+  display: block;
+  font-size: $font-sm;
+  color: $color-muted;
+  margin-bottom: $spacing-xl;
+}
+
+.inputWrap { margin-bottom: $spacing-xl; }
+
+.input {
+  width: 100%;
+  height: 48px;
+  text-align: center;
+  font-size: $font-xl;
+  border: 2px solid $color-border;
+  border-radius: $radius-lg;
+  letter-spacing: 2px;
+  box-sizing: border-box;
+  &:focus { border-color: $color-accent; }
+}
+
+.btn {
+  @include btnPrimary;
+}
+
+.disabled {
+  @include btnDisabled;
+}
+
+.btnText {
+  @include btnPrimaryText;
+}
+
+.footer { margin-top: $spacing-xl; text-align: center; }
+
+.footerText { font-size: $font-sm; color: $color-muted; }
+
+.link {
+  font-size: $font-sm;
+  color: $color-accent;
+  margin-left: $spacing-xs;
+}

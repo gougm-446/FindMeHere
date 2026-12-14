@@ -1,0 +1,275 @@
+@use 'variables' as *;
+
+// ========== Tabs ==========
+@mixin tabBar {
+  display: flex;
+  background: $card-bg;
+  border-bottom: 1px solid $color-border;
+  padding: 0 $spacing-lg;
+}
+
+@mixin tab($active: false) {
+  flex: 1;
+  text-align: center;
+  padding: $spacing-md 0;
+  font-size: $tab-font;
+  color: $color-muted;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  &:active { opacity: 0.6; }
+  @if $active {
+    color: $tab-active-color;
+    border-bottom-color: $tab-active-color;
+    font-weight: $weight-semibold;
+  }
+}
+
+// ========== Empty State ==========
+@mixin emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-2xl $spacing-xl;
+  text-align: center;
+}
+
+@mixin emptyIcon {
+  font-size: 40px;
+  margin-bottom: $spacing-lg;
+  opacity: 0.6;
+}
+
+@mixin emptyTitle {
+  font-size: $font-lg;
+  font-weight: $weight-semibold;
+  color: $color-fg;
+  margin-bottom: $spacing-sm;
+}
+
+@mixin emptyDesc {
+  font-size: $font-sm;
+  color: $color-muted;
+  margin-bottom: $spacing-xl;
+}
+
+// ========== Buttons ==========
+@mixin btnPrimary($height: $btn-height) {
+  width: 100%;
+  height: $height;
+  border-radius: $btn-radius;
+  background: $color-accent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  &:active { opacity: 0.7; }
+}
+
+@mixin btnPrimaryText {
+  font-size: $font-lg;
+  font-weight: $weight-semibold;
+  color: $color-white;
+}
+
+@mixin btnSecondary {
+  padding: $spacing-md $spacing-xl;
+  border-radius: $btn-radius;
+  background: $color-bg;
+  border: 1px solid $color-border;
+  &:active { opacity: 0.6; }
+}
+
+@mixin btnSecondaryText {
+  font-size: $font-base;
+  color: $color-fg;
+  font-weight: $weight-medium;
+}
+
+@mixin btnDisabled {
+  opacity: 0.5;
+}
+
+// ========== Cards ==========
+@mixin card {
+  background: $card-bg;
+  border-radius: $card-radius;
+  box-shadow: $card-shadow;
+  overflow: hidden;
+}
+
+// ========== Form Fields ==========
+@mixin input {
+  width: 100%;
+  height: $input-height;
+  padding: 0 $spacing-md;
+  background: $input-bg;
+  border: 1px solid $color-border;
+  border-radius: $input-radius;
+  font-size: $font-base;
+  color: $color-fg;
+  box-sizing: border-box;
+  &:focus { border-color: $color-accent; }
+}
+
+@mixin textarea($min-height: $textarea-min-height) {
+  width: 100%;
+  min-height: $min-height;
+  padding: $spacing-md;
+  background: $input-bg;
+  border: 1px solid $color-border;
+  border-radius: $input-radius;
+  font-size: $font-base;
+  color: $color-fg;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+@mixin label {
+  display: block;
+  font-size: $font-base;
+  font-weight: $weight-semibold;
+  color: $color-fg;
+  margin-bottom: $spacing-sm;
+}
+
+@mixin fieldLabel {
+  display: block;
+  font-size: $font-sm;
+  color: $color-muted;
+  margin-bottom: $spacing-xs;
+}
+
+// ========== Tags / Chips ==========
+@mixin chip($active: false) {
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-full;
+  transition: all 0.15s;
+  &:active { opacity: 0.6; }
+  @if $active {
+    background: $color-accent-light;
+    border: 1px solid $color-accent;
+  } @else {
+    background: $card-bg;
+    border: 1px solid $color-border;
+  }
+}
+
+@mixin chipXs {
+  padding: 2px 8px;
+  border-radius: $radius-full;
+  background: $color-accent-light;
+}
+
+@mixin chipText($active: false) {
+  font-size: $font-sm;
+  @if $active {
+    color: $color-accent;
+    font-weight: $weight-semibold;
+  } @else {
+    color: $color-muted;
+  }
+}
+
+@mixin chipTextXs {
+  font-size: $font-xs;
+  color: $color-accent;
+}
+
+// ========== Avatar ==========
+@mixin avatar($size: $avatar-md) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  background: $color-accent-light;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@mixin avatarText($size: $avatar-md) {
+  font-size: $size * 0.4;
+  font-weight: $weight-bold;
+  color: $color-accent;
+}
+
+// ========== Section ==========
+@mixin section($margin-bottom: $spacing-xl) {
+  margin-bottom: $margin-bottom;
+}
+
+@mixin sectionTitle {
+  font-size: $font-lg;
+  font-weight: $weight-semibold;
+  color: $color-fg;
+  margin-bottom: $spacing-md;
+}
+
+@mixin sectionLabel {
+  display: block;
+  font-size: $font-sm;
+  font-weight: $weight-semibold;
+  color: $color-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: $spacing-md;
+}
+
+// ========== Scope Badge ==========
+@mixin scopeBadge($type: 'public') {
+  padding: 2px 8px;
+  border-radius: $radius-full;
+  font-size: $font-xs;
+  font-weight: $weight-medium;
+  @if $type == 'public' {
+    background: $color-info-light;
+    color: $color-info;
+  } @else {
+    background: $color-accent-light;
+    color: $color-accent;
+  }
+}
+
+// ========== Page Container ==========
+@mixin pageContainer {
+  min-height: 100vh;
+  background: $color-bg;
+  display: flex;
+  flex-direction: column;
+}
+
+// ========== Fixed Bottom Bar ==========
+@mixin fixedBottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: $spacing-md $spacing-lg;
+  padding-bottom: calc(#{$spacing-md} + env(safe-area-inset-bottom, 0px));
+  background: $color-bg;
+  z-index: 100;
+}
+
+// ========== Divider ==========
+@mixin divider {
+  height: 1px;
+  background: $color-border;
+  margin: $spacing-lg 0;
+}
+
+// ========== Meta Text ==========
+@mixin meta {
+  font-size: $font-sm;
+  color: $color-muted;
+}
+
+// ========== Page Header ==========
+@mixin pageHeader {
+  padding: $spacing-xl $spacing-lg $spacing-lg;
+}
+
+@mixin pageTitle {
+  font-size: $font-2xl;
+  font-weight: $weight-bold;
+  color: $color-fg;
+}
+

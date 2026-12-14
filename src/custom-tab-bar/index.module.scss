@@ -1,0 +1,90 @@
+// ========== Custom Tab Bar ==========
+
+$bar-height: 50px;
+$accent: #16a34a;
+$accent-dark: #15803d;
+$muted: #a8a29e;
+$fg: #1c1917;
+
+.bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: $bar-height;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  background: #ffffff;
+  border-top: 1px solid #f0f0f0;
+  z-index: 9999;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: $bar-height;
+  gap: 2px;
+}
+
+.icon {
+  font-size: 18px;
+  filter: grayscale(100%);
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+
+.iconActive {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+.label {
+  font-size: 10px;
+  color: $muted;
+  line-height: 1;
+}
+
+.labelActive {
+  color: $fg;
+}
+
+// ===== 中间 + 按钮 =====
+.middleWrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: $bar-height;
+  position: relative;
+}
+
+.middleBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: $accent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -12px;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.35);
+  transition: background 0.2s, transform 0.15s;
+}
+
+.middleBtnActive {
+  background: $accent-dark;
+  transform: scale(1.05);
+}
+
+.middleIcon {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1;
+}

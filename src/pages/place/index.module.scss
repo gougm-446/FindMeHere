@@ -1,0 +1,219 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.backBtn {
+  padding: $spacing-lg;
+  font-size: $font-sm;
+  color: $color-muted;
+}
+
+.imageWrap {
+  width: 100%;
+  height: 260px;
+  background: $color-border;
+  position: relative;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+}
+
+.tag {
+  position: absolute;
+  top: $spacing-lg;
+  left: $spacing-lg;
+  font-size: $font-sm;
+  padding: 4px 12px;
+  border-radius: $radius-full;
+}
+
+.content {
+  padding: 0 $spacing-lg;
+}
+
+.title {
+  font-size: $font-2xl;
+  font-weight: $weight-bold;
+  color: $color-fg;
+  margin-top: $spacing-xl;
+}
+
+.desc {
+  font-size: $font-sm;
+  color: $color-muted;
+  margin-top: $spacing-xs;
+  line-height: 1.6;
+}
+
+// ===== Info Grid =====
+.infoGrid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: $spacing-xl;
+  gap: $spacing-sm;
+}
+
+.infoItem {
+  width: calc(50% - 4px);
+  padding: $spacing-md;
+  background: $color-bg;
+  border-radius: $radius-lg;
+  box-sizing: border-box;
+}
+
+.infoLabel { @include meta; }
+
+.infoValue {
+  font-size: $font-sm;
+  font-weight: $weight-medium;
+  color: $color-fg;
+  margin-top: 2px;
+}
+
+.soloScore {
+  width: 100%;
+  padding: $spacing-md;
+  background: $color-bg;
+  border-radius: $radius-lg;
+  margin-top: $spacing-sm;
+
+  .soloLabel { @include meta; }
+
+  .soloStars {
+    font-size: $font-lg;
+    margin-top: 2px;
+    color: $color-star;
+  }
+}
+
+// ===== Section =====
+.section { margin-top: $spacing-xl; }
+
+.sectionTitle {
+  @include sectionLabel;
+  margin-bottom: $spacing-sm;
+}
+
+.sectionText {
+  font-size: $font-sm;
+  color: $color-fg;
+  line-height: 1.6;
+}
+
+.tipsList { padding: 0; }
+
+.tipItem {
+  font-size: $font-sm;
+  color: $color-fg;
+  padding: 4px 0;
+  display: flex;
+
+  .tipDot {
+    color: $color-border;
+    margin-right: $spacing-sm;
+  }
+}
+
+// ===== Pros/Cons =====
+.prosCons {
+  display: flex;
+  flex-direction: row;
+  margin-top: $spacing-xl;
+  gap: $spacing-md;
+}
+
+.prosConsCol { flex: 1; }
+
+.proItem {
+  font-size: $font-sm;
+  color: $color-accent;
+  padding: 2px 0;
+}
+
+.conItem {
+  font-size: $font-sm;
+  color: $color-danger;
+  padding: 2px 0;
+}
+
+// ===== Divider =====
+.divider { @include divider; }
+
+// ===== Address =====
+.address { margin-top: $spacing-xl; }
+
+.addressLabel { @include meta; }
+
+.addressText {
+  font-size: $font-sm;
+  color: $color-fg;
+  margin-top: 2px;
+}
+
+// ===== Share Hint =====
+.shareHint {
+  margin-top: $spacing-2xl;
+  margin-bottom: $spacing-2xl;
+  padding: $spacing-lg;
+  background: $color-bg;
+  border-radius: $card-radius;
+  text-align: center;
+}
+
+.shareTitle { font-size: $font-sm; color: $color-fg; }
+
+.shareDesc {
+  font-size: $font-xs;
+  color: $color-muted;
+  margin-top: 4px;
+}
+
+// ===== Not Found =====
+.notFound {
+  padding: 80px 0;
+  text-align: center;
+
+  .notFoundText { color: $color-muted; font-size: $font-base; }
+
+  .notFoundLink {
+    color: $color-accent;
+    font-size: $font-base;
+    margin-top: $spacing-sm;
+    text-decoration: underline;
+  }
+}
+
+// ===== Author Note =====
+.authorNote {
+  margin-top: $spacing-xl;
+  padding: $spacing-lg;
+  background: $color-accent-light;
+  border: 1px solid $color-accent-light;
+  border-radius: $card-radius;
+
+  .authorLabel {
+    font-size: $font-xs;
+    color: $color-accent;
+    font-weight: $weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: $spacing-sm;
+  }
+
+  .authorText {
+    font-size: $font-sm;
+    color: $color-fg;
+    line-height: 1.6;
+  }
+}
+
+// ===== Category Tags =====
+.tagCoffee { background: $color-amber-bg; color: $color-amber-text; }
+.tagHiking { background: $color-emerald-bg; color: $color-emerald-text; }
+.tagTown { background: $color-orange-bg; color: $color-orange-text; }
+.tagCamping { background: $color-sky-bg; color: $color-sky-text; }
+.tagBookstore { background: $color-indigo-bg; color: $color-indigo-text; }
+.tagArt { background: $color-purple-bg; color: $color-purple-text; }
+.tagFarm { background: $color-lime-bg; color: $color-lime-text; }
+.tagOther { background: $color-gray-bg; color: $color-gray-text; }

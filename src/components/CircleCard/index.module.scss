@@ -1,0 +1,65 @@
+@use '../../styles/variables' as *;
+
+.card {
+  border-radius: $card-radius;
+  background: $card-bg;
+  overflow: hidden;
+  box-shadow: $card-shadow;
+}
+
+.cover {
+  width: 100%;
+  height: 140px;
+}
+
+.body { padding: $spacing-lg; }
+
+.name {
+  font-size: $font-xl;
+  font-weight: $weight-semibold;
+  color: $color-fg;
+}
+
+.desc {
+  display: block;
+  font-size: $font-sm;
+  color: $color-muted;
+  margin-top: $spacing-xs;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta { margin-top: $spacing-md; }
+
+.tags {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-sm;
+}
+
+.tag {
+  font-size: $font-xs;
+  color: $color-accent;
+  background: $color-accent-light;
+  padding: 2px 8px;
+  border-radius: $radius-full;
+}
+
+.info {
+  display: flex;
+  gap: $spacing-lg;
+}
+
+.privacy, .count {
+  font-size: $font-xs;
+  color: $color-muted;
+}
+
+.curator {
+  display: block;
+  font-size: $font-xs;
+  color: $color-muted;
+  margin-top: $spacing-sm;
+}

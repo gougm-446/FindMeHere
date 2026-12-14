@@ -1,0 +1,24 @@
+@use '../../styles/variables' as *;
+
+.scroll {
+  white-space: nowrap;
+  padding-bottom: $spacing-sm;
+}
+
+.filter {
+  display: inline-block;
+  padding: $spacing-xs $spacing-md;
+  margin-right: $spacing-sm;
+  border-radius: $radius-full;
+  font-size: $font-sm;
+  background: $card-bg;
+  color: $color-fg;
+  border: 1px solid $color-border;
+  transition: all 0.15s;
+}
+
+.filterActive {
+  background: $color-accent;
+  color: $color-white;
+  border-color: $color-accent;
+}

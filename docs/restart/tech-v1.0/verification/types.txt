@@ -1,0 +1,5 @@
+src/lib/cloud.ts(2,69): error TS6196: 'Interaction' is declared but never used.
+src/lib/cloud.ts(16,10): error TS6133: 'dbSafe' is declared but its value is never read.
+src/pages/circle/create/index.tsx(17,11): error TS6133: 'refreshUser' is declared but its value is never read.
+src/pages/circle/detail/index.tsx(2,48): error TS6133: 'Textarea' is declared but its value is never read.
+src/pages/circle/detail/index.tsx(272,35): error TS2345: Argument of type 'string' is not assignable to parameter of type 'SetStateAction<"pending" | "posts" | "members" | "templates" | "settings">'.
